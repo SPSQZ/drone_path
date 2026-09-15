@@ -1,4 +1,4 @@
-"""Communication failure simulation for multi-drone scenarios."""
+"""Communication failure simulation for single-drone C2 and telemetry links."""
 
 import random
 from datetime import datetime, timedelta
@@ -19,16 +19,16 @@ class CommunicationFailureManager:
         """Determine if a packet should be dropped based on loss rate."""
         return random.random() < self.packet_loss_rate
     
-    def simulate_link_outage(self, drone_id, duration=10):
-        """Simulate a communication link outage for a drone."""
+    def simulate_link_outage(self, drone_id=1, duration=10):
+        """Simulate a telemetry/C2 communication link outage for the drone."""
         self.link_outages[drone_id] = {
             "outage_start": datetime.now(),
             "duration": duration,
             "active": True,
         }
     
-    def is_drone_connected(self, drone_id):
-        """Check if a drone's communication link is active."""
+    def is_drone_connected(self, drone_id=1):
+        """Check if the drone's telemetry/C2 link is active."""
         if drone_id not in self.link_outages:
             return True
         

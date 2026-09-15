@@ -20,20 +20,6 @@ class AdaptiveController:
         
         return max(0.1, speed)
     
-    def adapt_formation_spacing(self, base_spacing, weather_risk, terrain_risk):
-        """Contract formation spacing when conditions are risky."""
-        combined_risk = (weather_risk + terrain_risk) / 2.0
-        
-        if combined_risk < 0.3:
-            spacing_multiplier = 1.0
-        elif combined_risk < 0.5:
-            spacing_multiplier = 0.9
-        elif combined_risk < 0.7:
-            spacing_multiplier = 0.7
-        else:
-            spacing_multiplier = 0.5
-        
-        return base_spacing * spacing_multiplier
     
     def should_trigger_emergency_hold(self, wind_speed, visibility, battery_level):
         """Determine if emergency landing/hold should be triggered."""

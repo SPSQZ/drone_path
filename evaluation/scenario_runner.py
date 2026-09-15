@@ -91,11 +91,11 @@ class ScenarioBuilder:
         }
     
     @staticmethod
-    def multi_drone_exploration(num_drones=3):
-        """Create a multi-drone exploration scenario."""
+    def autonomous_exploration():
+        """Create a single-drone autonomous exploration scenario."""
         return {
-            "name": f"multi_drone_exploration_{num_drones}",
-            "num_drones": num_drones,
+            "name": "autonomous_exploration",
+            "num_drones": 1,
             "world_size": (100, 100),
             "start_position": (10, 10),
             "mission_type": "exploration",
@@ -105,10 +105,10 @@ class ScenarioBuilder:
     
     @staticmethod
     def search_and_rescue():
-        """Create a search and rescue scenario."""
+        """Create a single-drone search and rescue scenario."""
         return {
             "name": "search_and_rescue",
-            "num_drones": 3,
+            "num_drones": 1,
             "world_size": (80, 80),
             "start_position": (0, 0),
             "mission_type": "rescue",
@@ -121,10 +121,10 @@ class ScenarioBuilder:
     
     @staticmethod
     def storm_resilience():
-        """Create a storm/weather resilience scenario."""
+        """Create a single-drone storm/weather resilience scenario."""
         return {
             "name": "storm_resilience",
-            "num_drones": 2,
+            "num_drones": 1,
             "world_size": (60, 60),
             "mission_type": "patrol",
             "weather": {
@@ -137,31 +137,38 @@ class ScenarioBuilder:
     
     @staticmethod
     def communication_failure():
-        """Create a communication failure scenario."""
+        """Create a single-drone telemetry/C2 communication failure scenario."""
         return {
             "name": "communication_failure",
-            "num_drones": 4,
+            "num_drones": 1,
             "world_size": (70, 70),
             "mission_type": "exploration",
             "communication": {
                 "packet_loss_rate": 0.2,
                 "link_outage_duration": 10,
-                "affected_drones": [1, 2],
             },
         }
-    
+
     @staticmethod
-    def formation_test(formation_type="wedge"):
-        """Create a formation control scenario."""
+    def sensor_failure_recovery():
+        """Create a single-drone sensor failure & recovery scenario."""
         return {
-            "name": f"formation_test_{formation_type}",
-            "num_drones": 4,
-            "world_size": (100, 100),
-            "mission_type": "transport",
-            "formation": formation_type,
-            "path_waypoints": [
-                (10, 10),
-                (50, 25),
-                (80, 80),
-            ],
+            "name": "sensor_failure_recovery",
+            "num_drones": 1,
+            "world_size": (60, 60),
+            "start_position": (0, 0),
+            "goal_position": (50, 50),
+            "failures": ["gps_loss", "sensor_noise_spike"],
+        }
+
+    @staticmethod
+    def telemetry_loss_failsafe():
+        """Create a single-drone telemetry loss and return-to-base failsafe scenario."""
+        return {
+            "name": "telemetry_loss_failsafe",
+            "num_drones": 1,
+            "world_size": (80, 80),
+            "start_position": (40, 40),
+            "base_position": (0, 0),
+            "link_loss_at_step": 5,
         }

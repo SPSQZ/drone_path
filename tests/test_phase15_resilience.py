@@ -44,22 +44,17 @@ def test_adaptive_controller_modifies_speed_for_weather():
     assert normal_speed > storm_speed
 
 
-def test_adaptive_controller_contracts_formation_under_risk():
+def test_adaptive_controller_calculates_rtb_route():
     controller = AdaptiveController()
-    
-    formation_normal = controller.adapt_formation_spacing(
-        base_spacing=2.0,
-        weather_risk=0.2,
-        terrain_risk=0.1
+    route_info = controller.calculate_return_to_base_route(
+        current_pos=(20.0, 30.0),
+        base_pos=(0.0, 0.0),
+        weather_risk=0.8
     )
-    
-    formation_risky = controller.adapt_formation_spacing(
-        base_spacing=2.0,
-        weather_risk=0.8,
-        terrain_risk=0.9
-    )
-    
-    assert formation_risky < formation_normal
+    assert route_info is not None
+    assert "waypoints" in route_info
+    assert len(route_info["waypoints"]) >= 2
+    assert route_info["detour_factor"] > 1.0
 
 
 def test_adaptive_controller_triggers_emergency_hold():
