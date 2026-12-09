@@ -5,6 +5,7 @@
 ![Scope](https://img.shields.io/badge/Scope-Standalone-blueviolet)
 ![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-success)
 ![Platform](https://img.shields.io/badge/Platform-Cross--Platform%20(Python)-blue)
+
 An intelligent autonomous system for single drone path planning, navigation, obstacle avoidance, frontier exploration, search & rescue, and contingency management across diverse operational environments.
 
 ## Features
