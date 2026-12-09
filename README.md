@@ -1,7 +1,7 @@
 # Single Drone Path Smart Agent Autonomous System
 
 ![Done](https://img.shields.io/badge/Done-100%25-brightgreen)
-![Future](https://img.shields.io/badge/Future%20Upgrade-Planned%20(Swarm)-blue)
+![Future](https://img.shields.io/badge/Future-Planned%20(Swarm)-blue)
 ![Scope](https://img.shields.io/badge/Scope-Standalone-blueviolet)
 ![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-success)
 ![Platform](https://img.shields.io/badge/Platform-Cross--Platform%20(Python)-blue)
